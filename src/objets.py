@@ -5,6 +5,7 @@ from pynput.keyboard import Controller
 from coordonnees import Donnees
 import pytesseract
 import cv2
+from paths import img_path
 
 class Objets_Elevage(object):
     def __init__(self):
@@ -29,7 +30,7 @@ class Objets_Elevage(object):
     def drop_items(self,objet,nombre):
         #Nombre 5 ou 6 
         # 5 Deposer Brak= 
-        self.objet = objet + ".png"
+        self.objet = img_path(objet + ".png")
         
         pyautogui.moveTo(self.coord_screen["Barre emotes"])
         pyautogui.click(self.coord_screen["Barre emotes"])
@@ -72,7 +73,7 @@ class Objets_Elevage(object):
                 time.sleep(self.delay_mach*2)
                 if (i == 1) or (i == 7):
                     print("Le coins")
-                    self.state = pyautogui.locateCenterOnScreen("Abreuvoir.png",confidence = self.confi)
+                    self.state = pyautogui.locateCenterOnScreen(img_path("Abreuvoir.png"),confidence = self.confi)
                     if self.state == None:
                         print("FDF")
                         print(Style.NORMAL + Back.RED + Fore.WHITE + "L'objet" + objet +"n'a pas été trouvé.")
@@ -146,8 +147,8 @@ class Objets_Elevage(object):
                 pyautogui.moveTo(self.coord_objets[ordre1[x]])
                 time.sleep(2)
                 zone_verif_objets = [730,350,500,150]
-                pyautogui.screenshot("Zone verif objets" + str(x)+".png",region=zone_verif_objets)
-                img = cv2.imread("Zone verif objets"+str(x)+".png")
+                pyautogui.screenshot(img_path("Zone verif objets" + str(x)+".png"),region=zone_verif_objets)
+                img = cv2.imread(img_path("Zone verif objets"+str(x)+".png"))
                 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
                 thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
                 textos = pytesseract.image_to_string(thresh,  config='digit')

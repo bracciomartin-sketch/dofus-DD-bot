@@ -3,6 +3,7 @@ import time
 import cv2
 from pynput.keyboard import Key, Controller
 from coordonnees import Donnees
+from paths import img_path
 class InitImages(object):
     """docstring for CutImage."""
 
@@ -69,9 +70,9 @@ class InitImages(object):
         pyautogui.moveTo(self.coord_screen["TT enclos"])
         pyautogui.click(self.coord_screen["TT enclos"])
         time.sleep(1)
-        pyautogui.screenshot("DD_Anonyme.png",region=self.coord_zones["Zone DD Anonyme"])
+        pyautogui.screenshot(img_path("DD_Anonyme.png"),region=self.coord_zones["Zone DD Anonyme"])
         time.sleep(1)
-        pyautogui.screenshot("options1.png",region=self.coord_zones["Zone options"])
+        pyautogui.screenshot(img_path("options1.png"),region=self.coord_zones["Zone options"])
 
         for i in range(8):
             time.sleep(0.1)
@@ -80,7 +81,7 @@ class InitImages(object):
             self.key.release(Key.down)
             time.sleep(0.1)
 
-        pyautogui.screenshot("options2.png",region=self.coord_zones["Zone options"])
+        pyautogui.screenshot(img_path("options2.png"),region=self.coord_zones["Zone options"])
 
         for i in range(8):
             time.sleep(0.1)
@@ -88,7 +89,7 @@ class InitImages(object):
             time.sleep(0.1)
             self.key.release(Key.down)
             time.sleep(0.1)
-        pyautogui.screenshot("options3.png",region=self.coord_zones["Zone options"])
+        pyautogui.screenshot(img_path("options3.png"),region=self.coord_zones["Zone options"])
 
         for i in range(3):
             time.sleep(0.1)
@@ -96,7 +97,7 @@ class InitImages(object):
             time.sleep(0.1)
             self.key.release(Key.down)
             time.sleep(0.1)
-        pyautogui.screenshot("options4.png",region=self.coord_zones["Zone options"])
+        pyautogui.screenshot(img_path("options4.png"),region=self.coord_zones["Zone options"])
 
         print("Photos Done.")
     def cut_images(self,lines,columns,img,noms):
@@ -112,16 +113,16 @@ class InitImages(object):
             buff = img[begin:end, :(width-40)]
             var.append(buff)
         for i in range(8):
-            cv2.imwrite(noms[i]+'.png', var[i])
+            cv2.imwrite(img_path(noms[i]+'.png'), var[i])
     def cut_images_carac(self):
         list1 = ["Tous types","Monture sans nom","Monture a entrainer","Monture speciale","Vos dragodindes","Monture male","Monture femelle","Monture feconde"]
         list2 = ["Monture non feconde","Monture sterile","Besoin de maturite","Monture fecondee","Serenite positive","Serenite negative","Serenite moyenne","Besoin d'amour"]
         list3 = ["Amour suffisant","Besoin d'endurance","Endurance suffisante","Besoin d'energie","Energie au maximum","Monture venant de naitre","Monture montable","Monture non fatiguee"]
         list4 = ["Besoin d'energie","Energie au maximum","Monture venant de naitre","Monture montable","Monture non fatiguee","Monture 100 fatiguee","Monture moins50 fatiguee","Monture plus50 fatiguee"]
-        image1 = cv2.imread('options1.png')
-        image2 = cv2.imread('options2.png')
-        image3 = cv2.imread('options3.png')
-        image4 = cv2.imread('options4.png')
+        image1 = cv2.imread(img_path('options1.png'))
+        image2 = cv2.imread(img_path('options2.png'))
+        image3 = cv2.imread(img_path('options3.png'))
+        image4 = cv2.imread(img_path('options4.png'))
         self.cut_images(8,1,image1,list1)
         self.cut_images(8,1,image2,list2)
         self.cut_images(8,1,image3,list3)
@@ -138,7 +139,7 @@ class InitImages(object):
 
         self.get_objects()
         time.sleep(2)
-        image1 = cv2.imread('objects.png')
+        image1 = cv2.imread(img_path('objects.png'))
         time.sleep(3)
         self.cut_objects(2,5,image1,list)
     def get_objects(self):
@@ -146,7 +147,7 @@ class InitImages(object):
         time.sleep(0.1)
         self.key.release('i')
         time.sleep(2)
-        pyautogui.screenshot("objects.png",region=self.coord_zones["Zone objets"])
+        pyautogui.screenshot(img_path("objects.png"),region=self.coord_zones["Zone objets"])
     """ Couple les objets d'elevage de l'inventaire"""
     def cut_objects(self,lines,columns,img,noms):
         height,width,channels = img.shape
@@ -181,7 +182,7 @@ class InitImages(object):
 
 
         for k in range(len(noms)):
-            cv2.imwrite(noms[k]+'.png',varx[k])
+            cv2.imwrite(img_path(noms[k]+'.png'),varx[k])
     
 
 if __name__ == '__main__':

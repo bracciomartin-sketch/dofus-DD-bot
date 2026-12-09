@@ -1,5 +1,6 @@
 import pyautogui
 import time
+from paths import cfg_path
 
 
 class Donnees():
@@ -14,7 +15,7 @@ class Donnees():
         return(coordonnees,zones,items,options)
 
     def get_txt_data(self,txtfile,data_wanted):
-        with open(txtfile, 'r') as f:
+        with open(cfg_path(txtfile), 'r') as f:
             lines = f.readlines()
         if data_wanted == "all":
             data = {}
@@ -231,7 +232,7 @@ class Donnees():
             else:
                 print("Wrong file destination")
             if save == True:
-                with open(txtfile, 'w') as f:
+                with open(cfg_path(txtfile), 'w') as f:
                     for j in range(len(list_str)):
                             f.write(list_str[j])
                             f.write("\n")
@@ -240,7 +241,7 @@ class Donnees():
                     print("") 
         
         else:
-            with open(txtfile, 'r') as f:
+            with open(cfg_path(txtfile), 'r') as f:
                  lines = f.readlines()
             for i in range(len(lines)):
                 if bon == True :
@@ -267,7 +268,7 @@ class Donnees():
                 lines[nmb_ligne] = buf
                 print(f"BUF: {buf}" )
                 print(f'ALL LIST: {lines}')
-                with open(txtfile, 'w') as f:
+                with open(cfg_path(txtfile), 'w') as f:
                     f.writelines(lines)
                 
 

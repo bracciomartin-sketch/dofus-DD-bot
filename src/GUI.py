@@ -15,6 +15,7 @@ from test import TestAll
 import time
 import pyautogui
 import pytesseract
+from paths import img_path, ui_path
 
 
 def printmain(message):
@@ -23,7 +24,7 @@ def printmain(message):
 class MainWindow(QMainWindow):
     def __init__(self):
         super(MainWindow,self).__init__()
-        loadUi("MainWindow.ui",self)
+        loadUi(ui_path("MainWindow.ui"),self)
         self.title = "ToyElevage V5"
         widget.setWindowTitle(self.title)
         flags = Qt.WindowFlags(Qt.WindowStaysOnTopHint)
@@ -336,7 +337,7 @@ class MainWindow(QMainWindow):
 class InitWindow(QWidget):
     def __init__(self):
         super(InitWindow,self).__init__()
-        loadUi("InitWindow.ui",self)
+        loadUi(ui_path("InitWindow.ui"),self)
         self.initUI()   
         self.initiate_ = InitImages()
     def initUI(self):
@@ -374,10 +375,10 @@ class InitWindow(QWidget):
         list3 = ["amour_suffisant","besoin_dendurance","endurance_suffisante","besoin_denergie","energie_au_maximum","monture_venant_de_naitre","monture_montable","monture_non_fatiguee"]
         list4 = ["besoin_denergie","energie_au_maximum","monture_venant_de_naitre","monture_montable","monture_non_fatiguee","monture_100_fatiguee","monture_moins50_fatiguee","monture_plus50_fatiguee"]
 
-        image1 = cv2.imread('options1.png')
-        image2 = cv2.imread('options2.png')
-        image3 = cv2.imread('options3.png')
-        image4 = cv2.imread('options4.png')
+        image1 = cv2.imread(img_path('options1.png'))
+        image2 = cv2.imread(img_path('options2.png'))
+        image3 = cv2.imread(img_path('options3.png'))
+        image4 = cv2.imread(img_path('options4.png'))
         im.cut_images(8,1,image1,list1)
         im.cut_images(8,1,image2,list2)
         im.cut_images(8,1,image3,list3)
@@ -398,7 +399,7 @@ class InitWindow(QWidget):
 class ManuelInitWindow(QWidget):
     def __init__(self):
         super(ManuelInitWindow,self).__init__()
-        loadUi("ManuelInitWindow.ui",self)
+        loadUi(ui_path("ManuelInitWindow.ui"),self)
         pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"
 
         self.coord = Donnees()
@@ -475,13 +476,13 @@ class ManuelInitWindow(QWidget):
                 pyautogui.click(val)
                 time.sleep(1)
             val = self.coord.get_txt_data(self.filename,self.look_up)
-            pyautogui.screenshot(self.look_up +".png",region=val)
+            pyautogui.screenshot(img_path(self.look_up +".png"),region=val)
             print(self.look_up)
             print(val)
-            pix_zone = QPixmap(self.look_up + ".png")
+            pix_zone = QPixmap(img_path(self.look_up + ".png"))
             self.lbl_resultat.setPixmap(pix_zone)
             if self.look_up == "Zone chiffre serenite":
-                img = cv2.imread("Zone chiffre serenite.png")
+                img = cv2.imread(img_path("Zone chiffre serenite.png"))
                 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
                 thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
                 text = pytesseract.image_to_string(thresh, config='--psm 6')
@@ -498,7 +499,7 @@ class ManuelInitWindow(QWidget):
                 pyautogui.moveTo(TTenc)
                 pyautogui.click(TTenc)
                 while(True):
-                    val = pyautogui.locateCenterOnScreen(self.look_up+".png", region = zone_enclos, confidence = self.confi)
+                    val = pyautogui.locateCenterOnScreen(img_path(self.look_up+".png"), region = zone_enclos, confidence = self.confi)
                     if val != None :
                         time.sleep(0.1)
                         pyautogui.moveTo(val)
@@ -516,7 +517,7 @@ class ManuelInitWindow(QWidget):
                         break
                
             else:
-                val = pyautogui.locateOnScreen(self.look_up + ".png",confidence = self.confi )
+                val = pyautogui.locateOnScreen(img_path(self.look_up + ".png"),confidence = self.confi )
 
                 print("Image:",val)
                 pyautogui.moveTo(val)
@@ -601,7 +602,7 @@ class ManuelInitWindow(QWidget):
             elif self.etat == 3:
                 self.release = pyautogui.position()
                 if self.release != self.press:
-                    image  = self.look_up + ".png"
+                    image  = img_path(self.look_up + ".png")
                     x_ = self.release.x - self.press.x
                     y_ = self.release.y - self.press.y
                     buf = [self.press.x,self.press.y,x_,y_]
@@ -617,7 +618,7 @@ class ManuelInitWindow(QWidget):
             elif self.etat == 4:
                 self.release = pyautogui.position()
                 if self.release != self.press:
-                    image  = self.look_up + ".png"
+                    image  = img_path(self.look_up + ".png")
                     x_ = self.release.x - self.press.x
                     y_ = self.release.y - self.press.y
                     buf = [self.press.x,self.press.y,x_,y_]
@@ -650,7 +651,7 @@ class ManuelInitWindow(QWidget):
         elif event.button() & Qt.LeftButton & (self.etat == 3):
             self.release = pyautogui.position()
             if self.release != self.press:
-                image  = self.look_up + ".png"
+                image  = img_path(self.look_up + ".png")
                 x_ = self.release.x - self.press.x
                 y_ = self.release.y - self.press.y
                 buf = [self.press.x,self.press.y,x_,y_]
@@ -666,7 +667,7 @@ class ManuelInitWindow(QWidget):
         elif event.button() & Qt.LeftButton & (self.etat == 4):
             self.release = pyautogui.position()
             if self.release != self.press:
-                image  = self.look_up + ".png"
+                image  = img_path(self.look_up + ".png")
                 x_ = self.release.x - self.press.x
                 y_ = self.release.y - self.press.y
                 buf = [self.press.x,self.press.y,x_,y_]
@@ -723,7 +724,7 @@ class ManuelInitWindow(QWidget):
 class TestWindow(QWidget):
     def __init__(self):
         super(TestWindow,self).__init__()
-        loadUi("TestWindow.ui",self)
+        loadUi(ui_path("TestWindow.ui"),self)
         self.initUI()
         self.test_ = TestAll()
         self.objets_ = Objets_Elevage()
@@ -807,7 +808,7 @@ class TestWindow(QWidget):
 class OptionsAdvWindow(QWidget):
     def __init__(self):
         super(OptionsAdvWindow,self).__init__()
-        loadUi("OptionsAdvWindow.ui",self)
+        loadUi(ui_path("OptionsAdvWindow.ui"),self)
         self.initUI()
     def initUI(self):
         self.btn_retour.clicked.connect(self.retour)

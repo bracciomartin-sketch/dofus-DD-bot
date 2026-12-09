@@ -9,6 +9,7 @@ import random
 from pynput.keyboard import Key, Controller
 from colorama import init, Fore, Back, Style
 from coordonnees import Donnees
+from paths import img_path
 
 
 class Enclos(object):
@@ -212,7 +213,7 @@ class Enclos(object):
             pyautogui.scroll(200)
         self.compt = 0
         while(1):
-            self.state = pyautogui.locateCenterOnScreen("Tous types.png",region = self.zones_["Zone etable"],confidence = self.confi)
+            self.state = pyautogui.locateCenterOnScreen(img_path("Tous types.png"),region = self.zones_["Zone etable"],confidence = self.confi)
             if self.state == None:
                 if self.compt == 4:
                     pyautogui.scroll(-200)
@@ -242,7 +243,7 @@ class Enclos(object):
             pyautogui.scroll(200)
         self.compt = 0
         while(1):
-            self.state = pyautogui.locateOnScreen("Tous types.png",region = self.zones_["Zone enclos"],confidence = self.confi)
+            self.state = pyautogui.locateOnScreen(img_path("Tous types.png"),region = self.zones_["Zone enclos"],confidence = self.confi)
             if self.state == None:
                 if self.compt == 4:
                     pyautogui.scroll(-200)
@@ -303,8 +304,8 @@ class Enclos(object):
 
         while (end_seren_test == False and bad_img_count <4):
             time.sleep(self.delay_mach+(random.randrange(self.min_hum, self.max_hum, 3)/1000))
-            pyautogui.screenshot("Zone chiffre serenite.png",region=self.zones_["Zone chiffre serenite"])
-            img = cv2.imread("Zone chiffre serenite.png")
+            pyautogui.screenshot(img_path("Zone chiffre serenite.png"),region=self.zones_["Zone chiffre serenite"])
+            img = cv2.imread(img_path("Zone chiffre serenite.png"))
             gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
             thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
             text = pytesseract.image_to_string(thresh, config='--psm 6')
@@ -382,16 +383,16 @@ class Enclos(object):
     def fin_etable(self):
         #Option 1 2 3 Encore actif?
 
-        self.test_tt1 = pyautogui.locateOnScreen((self.option1 + ".png"), region=self.zones_["Zone etable"],confidence = self.confi )
-        self.test_tt2 = pyautogui.locateOnScreen((self.option2 + ".png"), region=self.zones_["Zone etable"],confidence = self.confi )
-        self.test_tt3 = pyautogui.locateOnScreen((self.option3 + ".png"), region=self.zones_["Zone etable"],confidence = self.confi )
+        self.test_tt1 = pyautogui.locateOnScreen((img_path(self.option1 + ".png")), region=self.zones_["Zone etable"],confidence = self.confi )
+        self.test_tt2 = pyautogui.locateOnScreen((img_path(self.option2 + ".png")), region=self.zones_["Zone etable"],confidence = self.confi )
+        self.test_tt3 = pyautogui.locateOnScreen((img_path(self.option3 + ".png")), region=self.zones_["Zone etable"],confidence = self.confi )
         if (self.test_tt1) == None or (self.test_tt2 == None) or (self.test_tt3 == None):
             #les carac on changé donc il n'y en a plus
             self.etat_etable = True #True = FINI False = Pas encore fini
             return True
         else:
             #les carac on pas changé 
-            self.dd = pyautogui.locateOnScreen('DD anonyme.png', region = self.zones_["Zone etable"],confidence = self.confi )
+            self.dd = pyautogui.locateOnScreen(img_path('DD anonyme.png'), region = self.zones_["Zone etable"],confidence = self.confi )
             if self.dd != None:
                 #Il y a encore des DD avec les bonnes caracs
                 self.etat_etable = True
@@ -407,7 +408,7 @@ class Enclos(object):
         pyautogui.scroll(500)
         time.sleep(self.hum+(random.randrange(self.min_hum, self.max_hum, 3)/1000))
         pyautogui.scroll(500)
-        self.state = pyautogui.locateOnScreen("Tous Types.png",region = self.zones_["Zone enclos"],confidence = self.confi)
+        self.state = pyautogui.locateOnScreen(img_path("Tous Types.png"),region = self.zones_["Zone enclos"],confidence = self.confi)
 
         if self.state != None:
             
@@ -417,7 +418,7 @@ class Enclos(object):
             r,s = pyautogui.center(self.state)
             pyautogui.click(r,s)
 
-            self.dd = pyautogui.locateOnScreen('DD anonyme.png', region=self.zones_["Zone enclos"],confidence = self.confi )
+            self.dd = pyautogui.locateOnScreen(img_path('DD anonyme.png'), region=self.zones_["Zone enclos"],confidence = self.confi )
             if self.dd != None:
                 print(Style.NORMAL + Back.WHITE + Fore.CYAN + "Il y a encore des DD dans [ENCLOS] pas pret avec option " + self.option_enclos )
                 time.sleep(self.hum+(random.randrange(self.min_hum, self.max_hum, 3)/1000))
@@ -428,7 +429,7 @@ class Enclos(object):
                 while(1):
                     time.sleep(self.delay_mach+(random.randrange(self.min_hum, self.max_hum, 3)/1000))
 
-                    self.state = pyautogui.locateCenterOnScreen(self.option_enclos + ".png", region= self.zones_["Zone enclos"], confidence = self.confi)
+                    self.state = pyautogui.locateCenterOnScreen(img_path(self.option_enclos + ".png"), region= self.zones_["Zone enclos"], confidence = self.confi)
                     if self.state != None:
                         time.sleep(self.hum+(random.randrange(self.min_hum, self.max_hum, 3)/1000))
                         #r,s = pyautogui.center(self.state)
@@ -452,7 +453,7 @@ class Enclos(object):
     """ Verifie les limites de la sérénite dans l'enclos. Sortie en fonction des options """
     def cycle_verification(self):
         changement_enclos = False
-        self.dd = pyautogui.locateOnScreen('DD anonyme.png', region=self.zones_["Zone enclos"],confidence = self.confi )
+        self.dd = pyautogui.locateOnScreen(img_path('DD anonyme.png'), region=self.zones_["Zone enclos"],confidence = self.confi )
         if self.dd != None:
             #Il y a des DD dans l'enclos pret
             print("Il y a des DD dans l'enclos.")
@@ -529,9 +530,9 @@ class Enclos(object):
         while skip <4:
 
             time.sleep(self.delay_mach*1.5)
-            pyautogui.screenshot("seren.png",region=self.coord_zones["zone chiffre serenite"])
+            pyautogui.screenshot(img_path("seren.png"),region=self.coord_zones["zone chiffre serenite"])
             time.sleep(0.1)
-            img = cv2.imread("seren.png")
+            img = cv2.imread(img_path("seren.png"))
             text = pytesseract.image_to_string(img,config='digits')
             print(text)
             try :
@@ -618,9 +619,9 @@ class Enclos(object):
         stop = False
         while(skip < 3 and cant_see_count < 3):
             time.sleep(self.delay_mach)
-            pyautogui.screenshot("seren.png",region=self.coord_zones["zone chiffre serenite"])
+            pyautogui.screenshot(img_path("seren.png"),region=self.coord_zones["zone chiffre serenite"])
             time.sleep(0.1)
-            img = cv2.imread("seren.png")
+            img = cv2.imread(img_path("seren.png"))
             text = pytesseract.image_to_string(img,config='digits')
             print(text)
 
@@ -720,8 +721,8 @@ class Enclos(object):
         
         while(end_seren_test == False and bad_img_count <4):
             time.sleep(self.delay_mach)
-            pyautogui.screenshot("Zone chiffre serenite.png",region=self.zones_["Zone chiffre serenite"])
-            img = cv2.imread("Zone chiffre serenite.png")
+            pyautogui.screenshot(img_path("Zone chiffre serenite.png"),region=self.zones_["Zone chiffre serenite"])
+            img = cv2.imread(img_path("Zone chiffre serenite.png"))
             gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
             thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
             text = pytesseract.image_to_string(thresh, config='--psm 6')
@@ -852,7 +853,7 @@ class Enclos(object):
     """" Fonction qui permet de trouver une image dans une certaine zone """
 
     def find_option(self,image_name,zone,confidence):
-        image_name = image_name + ".png"
+        image_name = img_path(image_name + ".png")
         
         #Remonte les liste au cas ou on est tout en bas
         pyautogui.scroll(300)
@@ -886,7 +887,7 @@ class Enclos(object):
             pyautogui.moveTo(coord)
             pyautogui.click(coord)
     def find_image(self,image,zone,confidence):
-        image = image + ".png"
+        image = img_path(image + ".png")
         time.sleep(self.hum+(random.randrange(self.min_hum, self.max_hum, 3)/1000))
 
         print(self.zones_[zone])
@@ -935,8 +936,8 @@ class Enclos(object):
         pyautogui.moveTo(self.click_["Enclos 1"])
         pyautogui.click(self.click_["Enclos 1"])
         time.sleep(self.delay_mach+(random.randrange(self.min_hum, self.max_hum, 3)/1000))
-        pyautogui.screenshot("Zone chiffre serenite.png",region=self.zones_["Zone chiffre serenite"])
-        img = cv2.imread("Zone chiffre serenite.png")
+        pyautogui.screenshot(img_path("Zone chiffre serenite.png"),region=self.zones_["Zone chiffre serenite"])
+        img = cv2.imread(img_path("Zone chiffre serenite.png"))
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
         thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
@@ -946,7 +947,7 @@ class Enclos(object):
 
     def test(self):
         """zone = "Zone etable"
-        image = "serenite_positive.png"
+        image = img_path("serenite_positive.png")
         confidence = 0.8
         time.sleep(1)
         pyautogui.moveTo(self.click_["TT1 etable"])

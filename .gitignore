@@ -7,6 +7,8 @@ desktop.ini
 Thumbs.db
 
 # Screenshots the bot takes while it runs (debug / verification)
-zone_*.png
-Zone verif objets*.png
-seren.png
+images/zone_*.png
+images/zone seren*.png
+images/Zone seren*.png
+images/Zone verif objets*.png
+images/seren.png

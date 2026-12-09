@@ -5,6 +5,7 @@ import cv2
 from pynput.keyboard import Key, Controller
 from colorama import init, Fore, Back, Style
 from coordonnees import Donnees
+from paths import img_path
 
 
 class TestAll(object):
@@ -59,18 +60,18 @@ class TestAll(object):
         pyautogui.moveTo(self.coord_screen["Etable 1"])
         pyautogui.click(self.coord_screen["Etable 1"])
         time.sleep(1)
-        pyautogui.screenshot("zone_etable.png",region=self.coord_zones["Zone etable"])
+        pyautogui.screenshot(img_path("zone_etable.png"),region=self.coord_zones["Zone etable"])
         time.sleep(1)
-        pyautogui.screenshot("zone_enclos.png",region=self.coord_zones["Zone enclos"])
+        pyautogui.screenshot(img_path("zone_enclos.png"),region=self.coord_zones["Zone enclos"])
         time.sleep(1)
-        pyautogui.screenshot("zone_dd_anonyme.png",region=self.coord_zones["Zone DD Anonyme"])
+        pyautogui.screenshot(img_path("zone_dd_anonyme.png"),region=self.coord_zones["Zone DD Anonyme"])
 
         pyautogui.moveTo(self.coord_screen["TT enclos"])
         pyautogui.click(self.coord_screen["TT enclos"])
         time.sleep(1)
-        pyautogui.screenshot("zone_options.png",region=self.coord_zones["Zone options"])
+        pyautogui.screenshot(img_path("zone_options.png"),region=self.coord_zones["Zone options"])
         time.sleep(1)
-        pyautogui.screenshot("zone chiffre serenite.png",region=self.coord_zones["Zone chiffre serenite"])
+        pyautogui.screenshot(img_path("zone chiffre serenite.png"),region=self.coord_zones["Zone chiffre serenite"])
         time.sleep(1)
         pyautogui.moveTo(self.coord_screen["Quitter"])
         pyautogui.click(self.coord_screen["Quitter"])
@@ -79,13 +80,13 @@ class TestAll(object):
         time.sleep(0.1)
         self.key.release('i')
         time.sleep(2)
-        pyautogui.screenshot("zone_objets.png",region=self.coord_zones["Zone objets"])
+        pyautogui.screenshot(img_path("zone_objets.png"),region=self.coord_zones["Zone objets"])
         time.sleep(1)
-        pyautogui.screenshot("zone_objets.png",region=self.coord_zones["Zone inventaire"])
+        pyautogui.screenshot(img_path("zone_objets.png"),region=self.coord_zones["Zone inventaire"])
 
     """Two function to find and find-click image"""
     def find_image(self,image,zone,confidence ):
-            image = image + ".png"
+            image = img_path(image + ".png")
             time.sleep(0.5)
             print(self.coord_zones[zone])
             count = 0
@@ -133,9 +134,9 @@ class TestAll(object):
     
     
     def test_serentite(self):
-        pyautogui.screenshot("Zone chiffre serenite.png",region=self.coord_zones["Zone chiffre serenite"])
+        pyautogui.screenshot(img_path("Zone chiffre serenite.png"),region=self.coord_zones["Zone chiffre serenite"])
         time.sleep(0.1)
-        img = cv2.imread("Zone chiffre serenite.png")
+        img = cv2.imread(img_path("Zone chiffre serenite.png"))
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
         text = pytesseract.image_to_string(thresh, config='--psm 6')
@@ -149,7 +150,7 @@ class TestAll(object):
     
     def test_seren_5(self):
         time.sleep(1)
-        list = ["Zone seren1.png","zone seren2.png","zone seren3.png","zone seren4.png","zone seren5.png"]
+        list = [img_path("Zone seren1.png"),img_path("zone seren2.png"),img_path("zone seren3.png"),img_path("zone seren4.png"),img_path("zone seren5.png")]
 
         pyautogui.moveTo(self.coord_screen["Etable 1"])
         pyautogui.click(self.coord_screen["Etable 1"])

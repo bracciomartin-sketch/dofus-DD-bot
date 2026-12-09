@@ -1,0 +1,7 @@
+PyQt5
+pyautogui
+opencv-python
+pytesseract
+pynput
+colorama
+Pillow
