@@ -1,0 +1,7 @@
+Zone etable:397,112,374,400
+Zone DD Anonyme:519,258,96,26
+Zone enclos:397,583,375,264
+Zone options:455,619,251,226
+Zone chiffre serenite:939,726,62,24
+Zone objets:1224,205,289,117
+Zone inventaire:1232,194,292,583

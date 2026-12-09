@@ -1,0 +1,8 @@
+Enclos:Option1
+Objet:200
+Nmb objets:6
+Generation:10
+Delay mach:2000
+Nmb couples:125
+Confidence:90
+Emotes:1

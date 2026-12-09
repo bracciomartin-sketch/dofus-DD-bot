@@ -1,0 +1,21 @@
+Plus:407,133
+Moins:438,134
+TT1 etable:602,140
+TT2 etable:565,165
+TT3 etable:587,202
+TT enclos:559,603
+Fleche etable:756,130
+Etable - enclos:886,145
+Etable - inventaire:870,166
+Fleche enclos:758,600
+Enclos - etable:881,617
+Enclos - inventaire:879,639
+Fleche inventaire:1178,323
+Inventaire - etable:1235,343
+Inventaire - enclos:1290,357
+Quitter:1531,92
+Porte:890,485
+Etable 1:571,273
+Enclos 1:593,675
+Barre emotes:1230,930
+Icone consommables:1348,150

@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>601</width>
+    <height>725</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <widget class="QWidget" name="gridLayoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>10</y>
+     <width>285</width>
+     <height>283</height>
+    </rect>
+   </property>
+   <layout class="QGridLayout" name="gridLayout">
+    <item row="5" column="1">
+     <widget class="QLabel" name="label_3">
+      <property name="text">
+       <string>Images</string>
+      </property>
+     </widget>
+    </item>
+    <item row="3" column="1">
+     <widget class="QLabel" name="label_2">
+      <property name="text">
+       <string>Zones</string>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="1">
+     <widget class="QLabel" name="label">
+      <property name="text">
+       <string>Points</string>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="0">
+     <widget class="QRadioButton" name="rbtn_points">
+      <property name="layoutDirection">
+       <enum>Qt::RightToLeft</enum>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </item>
+    <item row="4" column="0">
+     <spacer name="verticalSpacer_2">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item row="6" column="0">
+     <spacer name="verticalSpacer_3">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item row="2" column="1">
+     <widget class="QComboBox" name="comb_points">
+      <item>
+       <property name="text">
+        <string>Plus</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Moins</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>TT1 etable</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>TT2 etable</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>TT3 etable</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>TT enclos</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Fleche etable</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Etable - enclos</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Etable - inventaire</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Flehe enclos</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Enclos - etable</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Enclos - inventaire</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Fleche inventaire</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Inventaire - etable</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Inventaire - enclos</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Porte</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Quitter</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Etable 1</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Enclos 1</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Barre emotes</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Icone consommables</string>
+       </property>
+      </item>
+     </widget>
+    </item>
+    <item row="3" column="0">
+     <widget class="QRadioButton" name="rbtn_zones">
+      <property name="layoutDirection">
+       <enum>Qt::RightToLeft</enum>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </item>
+    <item row="2" column="0">
+     <spacer name="verticalSpacer">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
+    <item row="5" column="0">
+     <widget class="QRadioButton" name="rbtn_images">
+      <property name="layoutDirection">
+       <enum>Qt::RightToLeft</enum>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </item>
+    <item row="0" column="0">
+     <widget class="QPushButton" name="btn_change">
+      <property name="text">
+       <string>Changer</string>
+      </property>
+     </widget>
+    </item>
+    <item row="0" column="1">
+     <widget class="QPushButton" name="btn_action">
+      <property name="text">
+       <string>Action</string>
+      </property>
+     </widget>
+    </item>
+    <item row="4" column="1">
+     <widget class="QComboBox" name="comb_zones">
+      <item>
+       <property name="text">
+        <string>Zone etable</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Zone enclos</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Zone options</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Zone chiffre serenite</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Zone objets</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Zone inventaire</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Zone init objets</string>
+       </property>
+      </item>
+     </widget>
+    </item>
+    <item row="9" column="1">
+     <widget class="QPushButton" name="btn_retour">
+      <property name="text">
+       <string>Retour</string>
+      </property>
+     </widget>
+    </item>
+    <item row="6" column="1">
+     <widget class="QComboBox" name="comb_images">
+      <item>
+       <property name="text">
+        <string>Foudroyeur</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Dragofesse</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Baffeur</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Caresseur</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Mangeoire</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Abreuvoir</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Amour suffisant</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Besoin d'amour</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Besoin de maturite</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Besoin d'endurance</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Besoin d'energie</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>DD anonyme</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Endurance suffisante</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Energie au maximum</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture 100 fatiguee</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture a entrainer</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture feconde</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture fecondee</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture femelle</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture male</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture moins 50 fatiguee</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture montable</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture non fatiguee</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture non feconde</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture plus 50 fatiguee</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture sans nom</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture speciale</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture sterile</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Monture venant de naitre</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Serenite moyenne</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Serenite negative</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Serenite positive</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Tous types</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Vos dragodindes</string>
+       </property>
+      </item>
+     </widget>
+    </item>
+    <item row="7" column="0">
+     <widget class="QRadioButton" name="rbtn_objets">
+      <property name="layoutDirection">
+       <enum>Qt::RightToLeft</enum>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </item>
+    <item row="7" column="1">
+     <widget class="QLabel" name="label_4">
+      <property name="text">
+       <string>Objets</string>
+      </property>
+     </widget>
+    </item>
+    <item row="8" column="1">
+     <widget class="QComboBox" name="comb_objets">
+      <item>
+       <property name="text">
+        <string>Position 1a</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 1b</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 2a</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 2b</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 3a</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 3b</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 4a</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 4b</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 5a</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 5b</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 6a</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 6b</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 7a</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 7b</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 8a</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 8b</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 9a</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Position 9b</string>
+       </property>
+      </item>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QWidget" name="verticalLayoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>310</y>
+     <width>160</width>
+     <height>80</height>
+    </rect>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="lbl_resultat">
+      <property name="layoutDirection">
+       <enum>Qt::LeftToRight</enum>
+      </property>
+      <property name="text">
+       <string>Resultat</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="lbl_nmb_seren">
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

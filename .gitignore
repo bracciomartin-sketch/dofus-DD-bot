@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# Windows
+desktop.ini
+Thumbs.db
+
+# Screenshots the bot takes while it runs (debug / verification)
+zone_*.png
+Zone verif objets*.png
+seren.png

@@ -1,0 +1,6 @@
+Enclos:Privé
+Objet:200
+Generation:10
+Delay mach:1000
+Nmb couples:125
+Confidence:90
